@@ -1,0 +1,290 @@
+/*--=============== VARIABLES ===============--*/
+/*--=============== VARIABLES ===============--*/
+/*--=============== VARIABLES (Warm & Earthy) ===============--*/
+/*--=============== VARIABLES (Fresh & Serene) ===============--*/
+/*--=============== VARIABLES (Modern & Elegant) ===============--*/
+:root {
+    --font-family: 'Poppins', sans-serif;
+    --primary-color: #9b59b6;       /* Medium Purple */
+    --primary-hover-color: #8e44ad;
+    --dark-blue: #2c3e50;           /* Dark Slate Gray (Main BG) */
+    --medium-blue: #34495e;         /* Medium Gray (Widget BG) */
+    --light-blue: #7f8c8d;          /* Soft Gray (Borders, inputs) */
+    --sidebar-bg: #212f3d;          /* Darker Gray (Sidebar BG) */
+    --text-light: #ecf0f1;          /* Off-white */
+    --text-medium: #bdc3c7;         /* Light Gray */
+    --text-dark: #f0f0f0;           /* Near White */
+    --success-color: #3498db;       /* Blue */
+    --border-radius: 12px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}/*--=============== VARIABLES (Fresh & Serene) ===============--*/
+:root {
+    --font-family: 'Poppins', sans-serif;
+    --primary-color: #3498db;       /* Bright Sky Blue */
+    --primary-hover-color: #2980b9;
+    --dark-blue: #1a2b3c;           /* Deep Blue (Main BG) */
+    --medium-blue: #2c3e50;         /* Dark Slate Blue (Widget BG) */
+    --light-blue: #6a809b;          /* Muted Blue (Borders, inputs) */
+    --sidebar-bg: #1f3044;          /* Slightly Darker Blue (Sidebar BG) */
+    --text-light: #ecf0f1;          /* Off-white */
+    --text-medium: #bdc3c7;         /* Light Gray */
+    --text-dark: #f0f0f0;           /* Near White */
+    --success-color: #2ecc71;       /* Green */
+    --border-radius: 12px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/*--=============== BASE STYLES ===============--*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--dark-blue);
+    color: var(--text-light);
+    overflow: hidden;
+}
+
+/*--=============== APP LAYOUT ===============--*/
+.app-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    height: 100vh;
+}
+
+/*--=============== SIDEBAR STYLES ===============--*/
+.sidebar {
+    background-color: var(--sidebar-bg);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--light-blue);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.sidebar-header .fa-satellite-dish {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+#clock-container {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    text-align: center;
+    color: var(--text-medium);
+    font-size: 0.9rem;
+}
+
+/*--=============== MAIN CONTENT STYLES ===============--*/
+.main-content {
+    padding: 2.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/*--=============== WIDGETS (CARDS) ===============--*/
+.widget {
+    background: var(--medium-blue);
+    border: 1px solid var(--light-blue);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.8s ease-out;
+}
+
+.widget h2, .widget h3 {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.widget h2 .fa-solid, .widget h3 .fa-solid {
+    color: var(--primary-color);
+}
+.tagline {
+    text-align: center;
+    color: var(--text-medium);
+    font-weight: 500;
+    margin-top: -1rem; /* Pull it closer to the title */
+    margin-bottom: 2rem;
+}
+
+/*--=============== SHARED ELEMENTS ===============--*/
+p {
+    color: var(--text-medium);
+    line-height: 1.6;
+}
+
+.status {
+    min-height: 3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--success-color);
+    font-weight: 500;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: var(--dark-blue);
+    font-family: var(--font-family);
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--primary-hover-color);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 193, 212, 0.2);
+}
+
+.input-group label {
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.input-group input {
+    background-color: var(--light-blue);
+    color: var(--text-dark);
+}
+
+/*--=============== BUTTON GROUP ===============--*/
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.button-group button {
+    margin-top: 0;
+    flex: 1;
+}
+
+#send-once-button {
+    background-color: var(--success-color);
+}
+
+#send-once-button:hover {
+    background-color: #1aa893;
+}
+
+
+/*--=============== CYCLE TRACKER STYLES ===============--*/
+.cycle-inputs {
+    display: flex;
+    gap: 1.5rem;
+}
+#calculate-cycle-button {
+    background-color: var(--success-color);
+}
+#calculate-cycle-button:hover {
+    background-color: #1aa893;
+}
+.cycle-results {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--dark-blue);
+    border-radius: var(--border-radius);
+    text-align: left;
+    display: none;
+}
+.cycle-results p { color: var(--text-dark); }
+.cycle-results span { color: var(--primary-color); }
+
+/*--=============== HEALTH HUB (TABS) ===============--*/
+.tabs {
+    list-style-type: none;
+    display: flex;
+    border-bottom: 2px solid var(--light-blue);
+    margin-bottom: 1.5rem;
+}
+.tab-link {
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    color: var(--text-medium);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+.tab-link:hover { color: var(--text-dark); }
+.tab-link.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+.tab-content.active { display: block; }
+.tab-content h3 {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--primary-color);
+    padding-left: 0.75rem;
+}
+.tab-content ul {
+    list-style-position: inside;
+    padding-left: 0.5rem;
+}
+.tab-content li {
+    margin-bottom: 0.75rem;
+    color: var(--text-medium);
+}
+
+/*--=============== RESPONSIVE DESIGN ===============--*/
+@media (max-width: 900px) {
+    .app-container {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    .main-content, .sidebar {
+        overflow-y: visible;
+    }
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--light-blue);
+    }
+}
+
+/*--=============== ANIMATIONS ===============--*/
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
